@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sign-in code</title>
+<style>
+  body { font: 16px/1.5 -apple-system, system-ui, sans-serif; background: #111; color: #eee; margin: 0; padding: 24px 16px; }
+  main { max-width: 560px; margin: 0 auto; }
+  code { display: block; word-break: break-all; background: #222; border: 1px solid #c9a227; padding: 12px; border-radius: 8px; color: #f3d36b; }
+  button { margin-top: 12px; padding: 10px 16px; border-radius: 8px; border: 0; background: #c9a227; color: #111; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sign-in code</h1>
+  <p id="msg">Copy this code and paste it into the terminal window that asked for it. It works once, for a few minutes.</p>
+  <code id="code">(no code in this link)</code>
+  <button id="copy">Copy</button>
+  <p>This page runs only in your browser and sends the code nowhere.</p>
+</main>
+<script>
+  const p = new URLSearchParams(location.search);
+  const code = p.get("code");
+  const error = p.get("error_description") || p.get("error");
+  if (code) document.getElementById("code").textContent = code;
+  if (error) document.getElementById("msg").textContent = "The platform returned an error: " + error;
+  document.getElementById("copy").onclick = () => navigator.clipboard.writeText(code || "");
+  history.replaceState(null, "", location.pathname);
+</script>
+</body>
+</html>
